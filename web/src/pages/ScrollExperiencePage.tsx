@@ -146,40 +146,43 @@ export const ScrollExperiencePage: React.FC = () => {
       <ScrollProgressHud />
 
       {/* =====================================================================
-          CHAPTER 01: HERO PORTAL & LIVE TELEMETRY (Scrolls camera Z = 6.2 -> -3)
+          CHAPTER 01: HERO PORTAL (Open 3D Mushroom first on mobile, text reveals on scroll)
       ===================================================================== */}
       <section
         id="hero"
         ref={heroRef}
-        className="relative z-10 overflow-x-clip lg:min-h-[125vh] flex flex-col justify-between pt-6 sm:pt-8 pb-14 sm:pb-20"
+        className="relative z-10 overflow-x-clip lg:min-h-[125vh] flex flex-col justify-between pt-4 sm:pt-8 pb-12 sm:pb-20"
       >
+        {/* Top Fold: Clean Headline + Open Unobstructed 3D Mushroom Window + Compact CTAs */}
         <div className="lg:sticky lg:top-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16">
-          <div className="grid items-center gap-6 lg:grid-cols-12 lg:min-h-[78vh]">
-            {/* Left Column (scrubs outward on desktop scroll) */}
+          <div className="grid items-center gap-4 lg:gap-6 lg:grid-cols-12 min-h-[calc(100svh-8.5rem)] lg:min-h-[78vh]">
+            {/* Left Column: Minimal Title & Actions */}
             <motion.div
               style={{ x: heroLeftX, opacity: heroFade }}
-              className="space-y-4 sm:space-y-5 lg:col-span-4"
+              className="space-y-3 sm:space-y-4 lg:col-span-4 text-center lg:text-left"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#1e6b3b]/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#e7bd74] backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Chapter 01 · The Pride of Mysuru</span>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#1e6b3b]/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#e7bd74] backdrop-blur-md">
+                <Sparkles className="h-3 w-3" />
+                <span>MustEat™ · Mysuru</span>
               </div>
 
               <h1 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
-                Precision <span className="text-gradient-emerald">Button Mushroom</span> Farming
+                Precision <span className="text-gradient-emerald">Button Mushrooms</span>
               </h1>
 
-              <p className="text-sm leading-relaxed text-emerald-100/85 glass-hud-pill rounded-2xl p-4">
-                {MUSTEAT_DATA.brand.description}
+              <p className="hidden lg:block text-sm leading-relaxed text-emerald-100/85 glass-hud-pill rounded-2xl p-4">
+                Pharmaceutical-grade hygiene and automated climate control in Nagawala, Mysuru—100%
+                pesticide-free harvests year-round.
               </p>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              {/* Desktop CTAs */}
+              <div className="hidden lg:flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => jumpTo('agritech')}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1e6b3b] to-[#30a65d] px-5 py-3 text-xs font-semibold text-white ring-1 ring-[#e7bd74]/55 shadow-xl transition hover:brightness-110 cursor-pointer"
                 >
-                  <span>Scroll to 3D Cleanroom</span>
+                  <span>3D Cleanroom</span>
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
                 <button
@@ -192,18 +195,40 @@ export const ScrollExperiencePage: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Center Clear Window over Live 3D Background Mushroom Portal */}
-            <div className="relative lg:col-span-5 h-[240px] sm:h-[320px] lg:h-[430px] pointer-events-none" />
+            {/* Open Unobstructed Window for the Background 3D Mushroom Portal */}
+            <div className="relative h-[44svh] min-h-[270px] sm:h-[48svh] lg:col-span-5 lg:h-[430px] pointer-events-none" />
 
-            {/* Right Telemetry HUD Card (scrubs outward on scroll) */}
-            <motion.div style={{ x: heroRightX, opacity: heroFade }} className="lg:col-span-3">
+            {/* Mobile Compact Bottom Action Bar (leaves mushroom center 100% clear) */}
+            <div className="flex items-center justify-center gap-2.5 lg:hidden pb-2">
+              <button
+                type="button"
+                onClick={() => jumpTo('agritech')}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#1e6b3b] to-[#30a65d] px-5 py-2.5 text-xs font-semibold text-white ring-1 ring-[#e7bd74]/55 shadow-lg cursor-pointer"
+              >
+                <span>Explore 3D</span>
+                <ArrowDown className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpTo('contact')}
+                className="inline-flex items-center justify-center rounded-full border border-[#e7bd74]/45 bg-[#06110b]/80 px-5 py-2.5 text-xs font-semibold text-[#f8e4b6] cursor-pointer"
+              >
+                Order
+              </button>
+            </div>
+
+            {/* Desktop Right Telemetry HUD Card (appears below on scroll for mobile) */}
+            <motion.div
+              style={{ x: heroRightX, opacity: heroFade }}
+              className="hidden lg:block lg:col-span-3"
+            >
               <Tilt3DCard className="p-5 space-y-5" intensity={5}>
                 <div className="flex items-center justify-between border-b border-[#e7bd74]/20 pb-3">
                   <div>
                     <p className="font-mono-tech text-[10px] uppercase tracking-widest text-[#e7bd74]">
-                      Live Facility Telemetry
+                      Live Telemetry
                     </p>
-                    <p className="font-display text-base font-bold text-white">Nagawala Cleanroom</p>
+                    <p className="font-display text-base font-bold text-white">Nagawala Unit</p>
                   </div>
                   <img
                     src={MUSTEAT_DATA.brand.logoUrl}
@@ -220,11 +245,11 @@ export const ScrollExperiencePage: React.FC = () => {
 
                 <div className="space-y-2 border-t border-[#e7bd74]/15 pt-3 text-xs">
                   <div className="flex justify-between text-emerald-100/85">
-                    <span>Commercial Launch</span>
+                    <span>Launch</span>
                     <span className="font-mono-tech font-bold text-[#e7bd74]">Jan 2025</span>
                   </div>
                   <div className="flex justify-between text-emerald-100/85">
-                    <span>Daily Hours</span>
+                    <span>Hours</span>
                     <span className="font-mono-tech text-emerald-300">6 AM – 9 PM</span>
                   </div>
                 </div>
@@ -233,25 +258,36 @@ export const ScrollExperiencePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Scroll-in Key Metrics Strip at bottom of Chapter 1 */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-12 sm:px-6 lg:px-8 xl:pl-16">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Scroll-Reveal Concise Intro + Key Metrics (appears as user scrolls down) */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-10 sm:px-6 lg:px-8 xl:pl-16 space-y-5">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.45 }}
+            className="lg:hidden glass-hud-pill rounded-2xl p-4 text-center text-xs leading-relaxed text-emerald-100/90"
+          >
+            Mysuru&apos;s climate-controlled white button mushroom unit—pharma-grade hygiene,
+            100% pesticide-free.
+          </motion.p>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {MUSTEAT_DATA.metrics.map((metric, idx) => (
               <motion.div
                 key={metric.label}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.55, delay: idx * 0.08 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
               >
-                <Tilt3DCard className="p-5 h-full">
-                  <p className="font-mono-tech text-[11px] uppercase tracking-widest text-[#e7bd74]">
+                <Tilt3DCard className="p-4 sm:p-5 h-full">
+                  <p className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-widest text-[#e7bd74]">
                     {metric.label}
                   </p>
-                  <p className="mt-1.5 font-display text-3xl font-bold text-gradient-gold">
+                  <p className="mt-1 font-display text-2xl sm:text-3xl font-bold text-gradient-gold">
                     {metric.value}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-emerald-100/75">
+                  <p className="hidden sm:block mt-1.5 text-xs leading-relaxed text-emerald-100/75">
                     {metric.detail}
                   </p>
                 </Tilt3DCard>
@@ -262,61 +298,56 @@ export const ScrollExperiencePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          CHAPTER 02: BOARDROOM TO THE FARM & FOUNDERS (Camera flies by Z = -15.5)
+          CHAPTER 02: BOARDROOM TO FARM & FOUNDERS (CEO 3D Medallion first)
       ===================================================================== */}
       <section
         id="story"
         ref={storyRef}
-        className="relative z-10 overflow-x-clip lg:min-h-[145vh] py-14 sm:py-20 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-[145vh] py-12 sm:py-20 border-t border-[#e7bd74]/15"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-10 sm:space-y-12">
-          <div className="grid items-center gap-6 lg:grid-cols-12 lg:min-h-[62vh]">
-            <motion.div style={{ x: storyFloatLeft }} className="space-y-4 lg:col-span-4">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-8 sm:space-y-12">
+          <div className="grid items-center gap-5 lg:gap-6 lg:grid-cols-12 lg:min-h-[62vh]">
+            {/* Open Viewing Window first on mobile so CEO 3D Medallion shines cleanly */}
+            <div className="order-first lg:order-2 lg:col-span-4 h-[38svh] min-h-[240px] sm:h-[320px] lg:h-[400px] pointer-events-none" />
+
+            <motion.div
+              style={{ x: storyFloatLeft }}
+              className="space-y-3 sm:space-y-4 lg:order-1 lg:col-span-4"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-3.5 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <Sparkles className="h-3.5 w-3.5" />
-                Chapter 02 · Boardroom to Farm & Founders
+                Chapter 02 · Leadership
               </span>
-              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-                From the Boardroom to the Farm
+              <h2 className="font-display text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
+                Boardroom to Farm
               </h2>
-              <p className="text-sm font-medium text-emerald-300">
-                How an MBA Graduate & 25-Year Pharma Leader is Revolutionizing Mushroom Farming in
-                Mysuru
-              </p>
               <p className="glass-panel rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-emerald-100/85">
-                Before planting a single spore, <strong>NM Nandish Kumar</strong> (Nandeesh Kumar)
-                applied the analytical rigor of a 25-year international pharmaceutical career to
-                master the science of white button mushrooms—treating his farm as a controlled
-                scientific environment where data and precision match soil and water.
+                <strong>NM Nandish Kumar</strong> brings 25+ years of pharmaceutical rigor to
+                controlled white button mushroom farming in Mysuru.
               </p>
             </motion.div>
 
-            {/* Open Center Viewing Window Over Background 3D CEO Medallion & Orbiting Milestones */}
-            <div className="lg:col-span-4 h-[230px] sm:h-[300px] lg:h-[400px] pointer-events-none" />
-
-            {/* Right Heritage Cards (scrubbing outward to reveal background 3D CEO Portrait) */}
+            {/* Right Heritage Cards */}
             <motion.div
               style={{ x: storyFloatRight }}
-              className="grid gap-4 lg:col-span-4"
+              className="grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 lg:order-3 lg:col-span-4"
             >
-              <Tilt3DCard className="p-5">
-                <p className="font-display text-3xl font-bold text-gradient-gold">25+ YEARS</p>
-                <p className="mt-1 font-mono-tech text-xs uppercase tracking-wider text-emerald-200">
-                  Pharmaceutical Expertise
+              <Tilt3DCard className="p-4 sm:p-5">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-gradient-gold">25+ YRS</p>
+                <p className="mt-1 font-mono-tech text-[10px] sm:text-xs uppercase tracking-wider text-emerald-200">
+                  Pharma Leadership
                 </p>
-                <p className="mt-2 text-xs text-emerald-100/75">
-                  Operations across India & abroad, including Cluster Marketing Head (Sr. GM -
-                  Marketing) at Brinton.
+                <p className="hidden sm:block mt-2 text-xs text-emerald-100/75">
+                  India &amp; global operations, incl. Sr. GM - Marketing at Brinton.
                 </p>
               </Tilt3DCard>
-              <Tilt3DCard className="p-5">
-                <p className="font-display text-3xl font-bold text-white">EST. JAN 2024</p>
-                <p className="mt-1 font-mono-tech text-xs uppercase tracking-wider text-[#e7bd74]">
-                  Mysuru, Karnataka
+              <Tilt3DCard className="p-4 sm:p-5">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-white">JAN 2025</p>
+                <p className="mt-1 font-mono-tech text-[10px] sm:text-xs uppercase tracking-wider text-[#e7bd74]">
+                  Nagawala Launch
                 </p>
-                <p className="mt-2 text-xs text-emerald-100/75">
-                  Year-long technical setup with <strong>Advert Designs Pvt Ltd</strong>; commercial
-                  launch last week of Jan 2025.
+                <p className="hidden sm:block mt-2 text-xs text-emerald-100/75">
+                  Tech setup with <strong>Advert Designs Pvt Ltd</strong>.
                 </p>
               </Tilt3DCard>
             </motion.div>
@@ -449,43 +480,45 @@ export const ScrollExperiencePage: React.FC = () => {
       <section
         id="agritech"
         ref={agritechRef}
-        className="relative z-10 overflow-x-clip lg:min-h-[155vh] pt-16 sm:pt-24 pb-16 sm:pb-24 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-[155vh] py-12 sm:py-24 border-t border-[#e7bd74]/15"
       >
         <motion.div
           style={{ scale: agriScale }}
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-8 sm:space-y-10"
+          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-7 sm:space-y-10"
         >
+          {/* Open Viewing Window first on mobile so 3D Cleanroom shines cleanly */}
+          <div className="lg:hidden h-[36svh] min-h-[220px] pointer-events-none" />
+
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-3 max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
+            <div className="space-y-2.5 max-w-xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-3.5 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <Gauge className="h-3.5 w-3.5" />
-                Chapter 03 · 3D Cleanroom Fly-Through & Yield Science
+                Chapter 03 · 3D Cleanroom
               </span>
-              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-                Pharmaceutical-Grade Cleanroom
+              <h2 className="font-display text-2xl font-bold text-white sm:text-4xl lg:text-5xl">
+                Pharma-Grade Cleanroom
               </h2>
-              <p className="text-sm text-emerald-100/85 glass-hud-pill rounded-2xl p-4">
-                As you scroll through this chapter, the 3D camera flies down MustEat&apos;s
-                symmetrical cleanroom corridor—maintaining up to <strong>95% humidity</strong>,
-                hygienic wash & compost prep, and <strong>24% yield efficiency</strong>.
+              <p className="text-xs sm:text-sm text-emerald-100/85 glass-hud-pill rounded-2xl p-3.5">
+                Up to <strong>95% humidity</strong>, hygienic compost prep, and{' '}
+                <strong>24% yield efficiency</strong>.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
-              <div className="glass-hud-pill rounded-2xl px-4 py-2.5 text-center flex-1 sm:flex-none min-w-[115px]">
-                <p className="font-display text-2xl font-bold text-gradient-gold">{humidity}%</p>
+            <div className="flex gap-3">
+              <div className="glass-hud-pill rounded-2xl px-4 py-2 text-center flex-1 sm:flex-none">
+                <p className="font-display text-xl sm:text-2xl font-bold text-gradient-gold">{humidity}%</p>
                 <p className="font-mono-tech text-[10px] uppercase text-emerald-200">Humidity</p>
               </div>
-              <div className="glass-hud-pill rounded-2xl px-4 py-2.5 text-center flex-1 sm:flex-none min-w-[130px]">
-                <p className="font-display text-2xl font-bold text-white">24%</p>
-                <p className="font-mono-tech text-[10px] uppercase text-[#e7bd74]">Yield Efficiency</p>
+              <div className="glass-hud-pill rounded-2xl px-4 py-2 text-center flex-1 sm:flex-none">
+                <p className="font-display text-xl sm:text-2xl font-bold text-white">24%</p>
+                <p className="font-mono-tech text-[10px] uppercase text-[#e7bd74]">Yield</p>
               </div>
             </div>
           </div>
 
-          {/* Open Center Viewing Window for the 3D Cleanroom Aisle + Interactive Controls */}
+          {/* Open Center Viewing Window (desktop) + Interactive Controls */}
           <div className="grid gap-6 lg:gap-8 lg:grid-cols-12 items-center lg:min-h-[58vh]">
-            <div className="lg:col-span-7 flex flex-col justify-end min-h-[210px] sm:min-h-[270px] lg:h-full pointer-events-none">
+            <div className="hidden lg:flex lg:col-span-7 flex-col justify-end h-full pointer-events-none">
               <div className="glass-hud-pill rounded-2xl p-4 max-w-md">
                 <p className="font-mono-tech text-[11px] font-bold text-[#e7bd74]">
                   ACTIVE STAGE {activeStage.step}: {activeStage.name}
@@ -609,25 +642,26 @@ export const ScrollExperiencePage: React.FC = () => {
       ===================================================================== */}
       <section
         id="sustainability"
-        className="relative z-10 overflow-x-clip lg:min-h-[140vh] py-14 sm:py-20 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-[140vh] py-12 sm:py-20 border-t border-[#e7bd74]/15"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-10 sm:space-y-12">
-          <div className="grid items-center gap-6 lg:gap-8 lg:grid-cols-12 lg:min-h-[54vh]">
-            <div className="space-y-4 lg:col-span-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-8 sm:space-y-12">
+          <div className="grid items-center gap-5 lg:gap-8 lg:grid-cols-12 lg:min-h-[54vh]">
+            {/* Open Window first on mobile so SoilRaja 3D visual shines cleanly */}
+            <div className="order-first lg:order-last lg:col-span-7 h-[36svh] min-h-[220px] sm:h-[300px] lg:h-[380px] pointer-events-none" />
+
+            <div className="space-y-3 sm:space-y-4 lg:col-span-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-3.5 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <Recycle className="h-3.5 w-3.5" />
-                Chapter 04 · Circular Sustainability & SoilRaja™
+                Chapter 04 · SoilRaja™
               </span>
-              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-                Zero-Waste Loop & <span className="text-gradient-gold">SoilRaja™</span>
+              <h2 className="font-display text-2xl font-bold text-white sm:text-4xl lg:text-5xl">
+                Zero-Waste <span className="text-gradient-gold">SoilRaja™</span>
               </h2>
-              <p className="glass-panel rounded-2xl p-5 text-sm leading-relaxed text-emerald-100/85">
-                {MUSTEAT_DATA.sustainability.description}
+              <p className="glass-panel rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-emerald-100/85">
+                Agri-waste becomes fresh button mushrooms—and spent compost becomes SoilRaja™
+                organic fertilizer for local farms.
               </p>
             </div>
-
-            {/* Open Window Over the Live 3D SoilRaja Compost & Sprout Visual */}
-            <div className="lg:col-span-7 h-[220px] sm:h-[300px] lg:h-[380px] pointer-events-none" />
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -766,26 +800,25 @@ export const ScrollExperiencePage: React.FC = () => {
       ===================================================================== */}
       <section
         id="contact"
-        className="relative z-10 overflow-x-clip lg:min-h-screen py-14 sm:py-20 pb-28 sm:pb-32 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-screen py-12 sm:py-20 pb-28 sm:pb-32 border-t border-[#e7bd74]/15"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-8 sm:space-y-10">
-          <div className="grid items-center gap-6 lg:gap-8 lg:grid-cols-12 lg:min-h-[42vh]">
-            <div className="space-y-4 lg:col-span-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
+          <div className="grid items-center gap-5 lg:gap-8 lg:grid-cols-12 lg:min-h-[42vh]">
+            {/* Open Window first on mobile so Mysuru Royal Mushroom Bowl shines cleanly */}
+            <div className="order-first lg:order-last lg:col-span-7 h-[36svh] min-h-[220px] sm:h-[290px] lg:h-[340px] pointer-events-none" />
+
+            <div className="space-y-3 sm:space-y-4 lg:col-span-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-3.5 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <MapPin className="h-3.5 w-3.5" />
-                Chapter 06 · Visit, Wholesale & Direct Order
+                Chapter 06 · Visit &amp; Order
               </span>
-              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-                Visit Our Nagawala Unit in Mysuru
+              <h2 className="font-display text-2xl font-bold text-white sm:text-4xl lg:text-5xl">
+                Nagawala, Mysuru
               </h2>
-              <p className="glass-panel rounded-2xl p-4 text-sm leading-relaxed text-emerald-100/85">
-                Experience fresh, pesticide-free Mysuru white button mushrooms direct from our
-                Nagawala cleanroom facility—open daily from 6 AM to 9 PM.
+              <p className="glass-panel rounded-2xl p-4 text-xs sm:text-sm leading-relaxed text-emerald-100/85">
+                Fresh, pesticide-free button mushrooms direct from our unit—open daily 6 AM – 9 PM.
               </p>
             </div>
-
-            {/* Open Window Over the 3D Mysuru Royal Mushroom Harvest Finale */}
-            <div className="lg:col-span-7 h-[220px] sm:h-[290px] lg:h-[340px] pointer-events-none" />
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12">

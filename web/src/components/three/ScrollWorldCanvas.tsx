@@ -239,26 +239,26 @@ export const ScrollWorldCanvas: React.FC<ScrollWorldCanvasProps> = ({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.28;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     // Studio & Bio-Agri Lighting
-    const ambientLight = new THREE.AmbientLight(0xeefcf3, 1.15);
+    const ambientLight = new THREE.AmbientLight(0xf3fff7, 1.35);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff9ee, 1.9);
+    const keyLight = new THREE.DirectionalLight(0xfffaf0, 2.05);
     keyLight.position.set(5, 8, 6);
     scene.add(keyLight);
 
     // Dynamic lights following camera so 3D photos & reliefs glow vividly as you scroll in
-    const camEmeraldLight = new THREE.PointLight(0x34c26b, 5.2, 24);
+    const camEmeraldLight = new THREE.PointLight(0x34c26b, 5.4, 24);
     scene.add(camEmeraldLight);
 
-    const camGoldLight = new THREE.PointLight(0xe7bd74, 4.4, 22);
+    const camGoldLight = new THREE.PointLight(0xe7bd74, 4.6, 22);
     scene.add(camGoldLight);
 
-    const camFillLight = new THREE.PointLight(0xfff8ec, 2.8, 22);
+    const camFillLight = new THREE.PointLight(0xfff9f0, 3.8, 24);
     scene.add(camFillLight);
 
     const textureLoader = new THREE.TextureLoader();
@@ -545,12 +545,13 @@ export const ScrollWorldCanvas: React.FC<ScrollWorldCanvasProps> = ({
       smoothProgress += scrollDelta * damp;
 
       // Map scrollProgress (0 -> 1) seamlessly along the 3D Z corridor (+6.2 -> -77.6)
+      const isPortrait = camera.aspect < 0.85;
       const camZ = 6.2 + mobileZOffset - smoothProgress * 83.8;
-      const camX = Math.sin(smoothProgress * Math.PI * 4) * 0.28 + pointerX * 0.35;
-      const camY = 0.75 - Math.sin(smoothProgress * Math.PI * 3) * 0.2 - pointerY * 0.2;
+      const camX = Math.sin(smoothProgress * Math.PI * 4) * (isPortrait ? 0.14 : 0.28) + pointerX * 0.3;
+      const camY = (isPortrait ? 0.45 : 0.75) - Math.sin(smoothProgress * Math.PI * 3) * 0.16 - pointerY * 0.18;
 
       camera.position.set(camX, camY, camZ);
-      camera.lookAt(pointerX * 0.18, 0.12 - pointerY * 0.1, camZ - 7.5);
+      camera.lookAt(pointerX * 0.16, (isPortrait ? 0.02 : 0.12) - pointerY * 0.1, camZ - 7.5);
 
       camEmeraldLight.position.set(camX - 3.5, camY + 1.8, camZ - 4.0);
       camGoldLight.position.set(camX + 3.5, camY + 0.8, camZ - 3.0);
