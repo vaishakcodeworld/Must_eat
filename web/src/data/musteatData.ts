@@ -96,7 +96,6 @@ export const MUSTEAT_DATA = {
         'CFTRI Mysuru (Alumnus)',
         'MBA Marketing Topper — Centre for Management Studies, SJCE Mysuru (1998–2000)',
       ],
-      linkedin: 'https://in.linkedin.com/in/nm-nandish-kumar-a7055ab',
     },
     {
       name: 'Dr. M. Natesh',
@@ -106,7 +105,6 @@ export const MUSTEAT_DATA = {
         'Co-founded MustEat Button Mushroom alongside NM Nandish Kumar to establish world-class white button mushroom cultivation standards and scientific farming practices in Karnataka.',
       award: 'Pioneering Scientific Agri-Tech Standards in Karnataka',
       education: ['Scientific White Button Mushroom Cultivation & Agri-Tech Leadership'],
-      linkedin: null,
     },
   ],
   technicalPartner: {
@@ -232,8 +230,6 @@ export const MUSTEAT_DATA = {
     ],
   },
   media: {
-    youtubeUrl: 'https://youtu.be/qA4I1UpyFnc?si=A29BrjAvjMstNwsy',
-    youtubeEmbedUrl: 'https://www.youtube.com/embed/qA4I1UpyFnc',
     features: [
       {
         outlet: 'Doordarshan India (National Live Broadcast)',
@@ -268,12 +264,6 @@ export const MUSTEAT_DATA = {
         handle: 'MustEat Button Mushroom — Nagawala, Mysuru',
         url: 'https://www.justdial.com/Mysore/Musteat-Button-Mushroom-Nagawala/0821PX821-X821-241129193502-P9T3_BZDET',
         description: 'Verified local business directory listing, directions & customer reviews.',
-      },
-      {
-        platform: 'LinkedIn',
-        handle: 'NM Nandish Kumar — CMD, MustEat',
-        url: 'https://in.linkedin.com/in/nm-nandish-kumar-a7055ab',
-        description: 'Executive profile, 25-year pharmaceutical track record & MustEat leadership.',
       },
     ],
   },

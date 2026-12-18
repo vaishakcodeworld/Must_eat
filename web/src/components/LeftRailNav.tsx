@@ -7,7 +7,7 @@ const RAIL_CHAPTERS = [
   { id: 'story', label: '02 · Story & Founders', icon: BookOpen },
   { id: 'agritech', label: '03 · 3D Cleanroom', icon: Cpu },
   { id: 'sustainability', label: '04 · SoilRaja Loop', icon: Recycle },
-  { id: 'media', label: '05 · Media & Video', icon: Tv },
+  { id: 'media', label: '05 · National Media', icon: Tv },
   { id: 'contact', label: '06 · Visit & Order', icon: MapPin },
 ];
 

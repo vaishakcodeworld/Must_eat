@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Tv, Play, ExternalLink, Award, Share2 } from 'lucide-react';
+import { Tv, ExternalLink, Award, Share2 } from 'lucide-react';
 import { MushroomSceneCanvas } from '../components/three/MushroomSceneCanvas';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 import { MUSTEAT_DATA } from '../data/musteatData';
@@ -12,7 +12,7 @@ export const MediaPage: React.FC = () => {
         <div className="space-y-5 lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#e7bd74]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
             <Tv className="h-3.5 w-3.5" />
-            <span>Page 05 · National Media, Video & Directory</span>
+            <span>Page 05 · National Media & Directory</span>
           </div>
           <h1 className="font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
             In the National Spotlight
@@ -23,16 +23,6 @@ export const MediaPage: React.FC = () => {
             SoilRaja, MustEat&apos;s scientific farming model is turning heads across Karnataka and
             India.
           </p>
-          <a
-            href={MUSTEAT_DATA.media.youtubeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1e6b3b] to-[#30a65d] px-6 py-3 text-sm font-semibold text-white ring-1 ring-[#e7bd74]/45 shadow-lg hover:brightness-110 transition"
-          >
-            <Play className="h-4 w-4 fill-current" />
-            <span>Open Featured YouTube Video</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
         </div>
 
         <div className="lg:col-span-6">
@@ -48,41 +38,6 @@ export const MediaPage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Embedded YouTube Player */}
-      <section className="space-y-5">
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono-tech text-xs uppercase tracking-widest text-[#e7bd74]">
-              Featured Video Showcase
-            </p>
-            <h2 className="mt-1 font-display text-3xl font-bold text-white">
-              Watch Featured Video
-            </h2>
-          </div>
-          <a
-            href={MUSTEAT_DATA.media.youtubeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e7bd74] hover:text-white transition"
-          >
-            <span>youtu.be/qA4I1UpyFnc</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
-
-        <Tilt3DCard className="p-3 sm:p-5" intensity={3}>
-          <div className="aspect-video w-full overflow-hidden rounded-2xl border border-[#e7bd74]/30 bg-black">
-            <iframe
-              className="h-full w-full"
-              src={MUSTEAT_DATA.media.youtubeEmbedUrl}
-              title="MustEat Featured YouTube Video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
-        </Tilt3DCard>
       </section>
 
       {/* Television & Press Recognition */}
@@ -137,7 +92,7 @@ export const MediaPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-3">
           {MUSTEAT_DATA.media.directory.map((item) => (
             <a
               key={item.platform}

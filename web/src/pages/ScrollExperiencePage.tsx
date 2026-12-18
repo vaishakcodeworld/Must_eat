@@ -14,7 +14,6 @@ import {
   HeartHandshake,
   Users,
   Tv,
-  Play,
   ExternalLink,
   Share2,
   MapPin,
@@ -387,17 +386,6 @@ export const ScrollExperiencePage: React.FC = () => {
                         <p className="text-xs text-emerald-200/70">{founder.tenure}</p>
                       </div>
                     </div>
-                    {founder.linkedin && (
-                      <a
-                        href={founder.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#e7bd74]/40 bg-[#0b2315] px-3 py-1.5 text-xs font-semibold text-[#f7e2b2] hover:bg-[#1e6b3b]/50 transition"
-                      >
-                        <span>LinkedIn</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )}
                   </div>
 
                   <div className="flex items-start gap-2.5 rounded-xl bg-emerald-950/55 p-3.5 border border-emerald-500/20">
@@ -702,70 +690,47 @@ export const ScrollExperiencePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          CHAPTER 05: NATIONAL MEDIA & VIDEO SHOWCASE (Z = -68)
+          CHAPTER 05: NATIONAL MEDIA & BROADCAST SPOTLIGHT (Z = -68)
       ===================================================================== */}
       <section
         id="media"
-        className="relative z-10 overflow-x-clip lg:min-h-[130vh] py-14 sm:py-20 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-[120vh] py-12 sm:py-20 border-t border-[#e7bd74]/15"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-8 sm:space-y-10">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="space-y-3 max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
+          <div className="grid items-center gap-6 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-3.5 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <Tv className="h-3.5 w-3.5" />
-                Chapter 05 · Doordarshan India, Raitarathna & Video
+                Chapter 05 · Doordarshan &amp; Raitarathna
               </span>
-              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+              <h2 className="font-display text-2xl font-bold text-white sm:text-4xl lg:text-5xl">
                 In the National Spotlight
               </h2>
             </div>
-            <a
-              href={MUSTEAT_DATA.media.youtubeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1e6b3b] to-[#30a65d] px-5 py-3 text-xs font-semibold text-white ring-1 ring-[#e7bd74]/45"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" />
-              <span>Open on YouTube</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+
+            {/* Open Window Over the Background 3D MustEat Crest Medallion */}
+            <div className="order-first lg:order-last lg:col-span-6 h-[32svh] min-h-[200px] sm:h-[260px] pointer-events-none" />
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-7">
-              <Tilt3DCard className="p-3 sm:p-4" intensity={3}>
-                <div className="aspect-video w-full overflow-hidden rounded-2xl border border-[#e7bd74]/30 bg-black">
-                  <iframe
-                    className="h-full w-full"
-                    src={MUSTEAT_DATA.media.youtubeEmbedUrl}
-                    title="MustEat Featured YouTube Video"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
+          <div className="grid gap-5 md:grid-cols-2">
+            {MUSTEAT_DATA.media.features.map((feat) => (
+              <Tilt3DCard key={feat.title} className="p-5 sm:p-6 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono-tech text-[11px] font-bold text-[#e7bd74]">
+                    {feat.outlet}
+                  </span>
+                  <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] text-emerald-200">
+                    {feat.date}
+                  </span>
                 </div>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-white">{feat.title}</h3>
+                <p className="text-xs leading-relaxed text-emerald-100/80">{feat.summary}</p>
               </Tilt3DCard>
-            </div>
-
-            <div className="lg:col-span-5 space-y-4">
-              {MUSTEAT_DATA.media.features.map((feat) => (
-                <Tilt3DCard key={feat.title} className="p-6 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[11px] font-bold text-[#e7bd74]">
-                      {feat.outlet}
-                    </span>
-                    <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] text-emerald-200">
-                      {feat.date}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-white">{feat.title}</h3>
-                  <p className="text-xs leading-relaxed text-emerald-100/80">{feat.summary}</p>
-                </Tilt3DCard>
-              ))}
-            </div>
+            ))}
           </div>
 
           {/* Verified Official Directory */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             {MUSTEAT_DATA.media.directory.map((item) => (
               <a
                 key={item.platform}

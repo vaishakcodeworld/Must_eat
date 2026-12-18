@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/media" className="hover:text-white transition">
-                  05 · Media, Doordarshan & Video
+                  05 · Media &amp; Doordarshan
                 </Link>
               </li>
               <li>
@@ -115,17 +115,6 @@ export const Footer: React.FC = () => {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href={MUSTEAT_DATA.media.youtubeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 transition"
-                >
-                  <span>Featured YouTube Video</span>
-                  <ExternalLink className="h-3 w-3 opacity-80" />
-                </a>
-              </li>
             </ul>
             <p className="pt-2 text-xs text-emerald-200/60">
               Languages Spoken: {MUSTEAT_DATA.contact.languages.join(' · ')}

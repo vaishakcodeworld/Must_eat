@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, GraduationCap, Briefcase, Building2, ExternalLink, Sparkles, Shield } from 'lucide-react';
+import { Award, GraduationCap, Briefcase, Building2, Sparkles, Shield } from 'lucide-react';
 import { MushroomSceneCanvas } from '../components/three/MushroomSceneCanvas';
 import { Photo3DRelief } from '../components/three/Photo3DRelief';
 import { Tilt3DCard } from '../components/Tilt3DCard';
@@ -114,18 +114,6 @@ export const StoryFoundersPage: React.FC = () => {
                           <p className="text-xs text-emerald-200/70">{founder.tenure}</p>
                         </div>
                       </div>
-
-                      {founder.linkedin && (
-                        <a
-                          href={founder.linkedin}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[#e7bd74]/40 bg-[#0b2315] px-3.5 py-2 text-xs font-semibold text-[#f7e2b2] hover:bg-[#1e6b3b]/50 transition"
-                        >
-                          <span>LinkedIn</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
                     </div>
 
                     <div className="flex items-start gap-3 rounded-xl bg-emerald-950/45 p-4 border border-emerald-500/20">

@@ -6,7 +6,7 @@ const CHAPTERS = [
   { id: 'story', num: '02', label: 'Boardroom to Farm' },
   { id: 'agritech', num: '03', label: '3D Cleanroom' },
   { id: 'sustainability', num: '04', label: 'SoilRaja Loop' },
-  { id: 'media', num: '05', label: 'Media & Video' },
+  { id: 'media', num: '05', label: 'National Media' },
   { id: 'contact', num: '06', label: 'Nagawala, Mysuru' },
 ];
 
