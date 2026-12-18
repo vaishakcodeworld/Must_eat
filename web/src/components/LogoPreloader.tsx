@@ -8,9 +8,9 @@ interface LogoPreloaderProps {
 
 const DOORS = [
   { id: 0, dir: -1, delay: 0.0 },
-  { id: 1, dir: -1, delay: 0.1 },
-  { id: 2, dir: 1, delay: 0.2 },
-  { id: 3, dir: 1, delay: 0.1 },
+  { id: 1, dir: -1, delay: 0.04 },
+  { id: 2, dir: 1, delay: 0.08 },
+  { id: 3, dir: 1, delay: 0.04 },
   { id: 4, dir: 1, delay: 0.0 },
 ];
 
@@ -18,16 +18,16 @@ export const LogoPreloader: React.FC<LogoPreloaderProps> = ({ onFinished }) => {
   const [phase, setPhase] = useState<'enter' | 'opening' | 'portal' | 'done'>('enter');
 
   useEffect(() => {
-    // Strictly under 4 seconds total (~3.45s):
-    // 0.00s - 1.55s: 5 gold-framed glass doors present & logo medallion slides/glows into focus
-    // 1.55s - 2.65s: 5 glass doors slide open one-by-one + golden spores swirl
-    // 2.65s - 3.45s: Circular gold portal opens straight into main 3D website
-    const openTimer = window.setTimeout(() => setPhase('opening'), 1550);
-    const portalTimer = window.setTimeout(() => setPhase('portal'), 2650);
+    // Strictly 1.4 seconds total (1400ms):
+    // 0.00s - 0.52s: 5 gold-framed glass doors present & logo medallion shines into focus
+    // 0.52s - 1.02s: 5 glass doors slide open smoothly
+    // 1.02s - 1.40s: Circular gold portal opens straight into main 3D website
+    const openTimer = window.setTimeout(() => setPhase('opening'), 520);
+    const portalTimer = window.setTimeout(() => setPhase('portal'), 1020);
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
       onFinished?.();
-    }, 3450);
+    }, 1400);
 
     return () => {
       window.clearTimeout(openTimer);
@@ -41,7 +41,7 @@ export const LogoPreloader: React.FC<LogoPreloaderProps> = ({ onFinished }) => {
       {phase !== 'done' && (
         <motion.div
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35 }}
+          transition={{ duration: 0.18 }}
           className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#06110b] ${
             phase === 'portal' ? 'pointer-events-none' : ''
           }`}
@@ -65,30 +65,30 @@ export const LogoPreloader: React.FC<LogoPreloaderProps> = ({ onFinished }) => {
             animate={
               phase === 'portal'
                 ? { scale: 6.5, opacity: 0 }
-                : { scale: [0.92, 1.04, 1], opacity: 1 }
+                : { scale: [0.92, 1.03, 1], opacity: 1 }
             }
-            transition={{ duration: phase === 'portal' ? 0.78 : 1.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: phase === 'portal' ? 0.36 : 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex items-center justify-center"
           >
             {/* Swirling Golden Orbital Halo */}
             <motion.div
               animate={{ rotate: 360 }}
-              transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-              className="absolute h-64 w-64 rounded-full border border-dashed border-[#e7bd74]/55 shadow-[0_0_60px_rgba(231,189,116,0.28)] sm:h-80 sm:w-80"
+              transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+              className="absolute h-52 w-52 rounded-full border border-dashed border-[#e7bd74]/55 shadow-[0_0_60px_rgba(231,189,116,0.28)] sm:h-76 sm:w-76"
             />
             <motion.div
               animate={{ rotate: -360 }}
-              transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
-              className="absolute h-72 w-72 rounded-full border border-[#34c26b]/35 sm:h-96 sm:w-96"
+              transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
+              className="absolute h-60 w-60 rounded-full border border-[#34c26b]/35 sm:h-92 sm:w-92"
             />
 
             {/* Logo-Only Circular 3D Medallion */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.72, y: 24, rotateY: -20 }}
+              initial={{ opacity: 0, scale: 0.78, y: 16, rotateY: -16 }}
               animate={{ opacity: 1, scale: 1, y: 0, rotateY: 0 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
               style={{ perspective: 1000 }}
-              className="relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-full bg-white p-3 ring-4 ring-[#e7bd74]/80 shadow-[0_0_80px_rgba(30,107,59,0.75)] sm:h-60 sm:w-60"
+              className="relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full bg-white p-3 ring-4 ring-[#e7bd74]/80 shadow-[0_0_80px_rgba(30,107,59,0.75)] sm:h-56 sm:w-56"
             >
               <img
                 src={MUSTEAT_DATA.brand.logoUrl}
@@ -99,13 +99,13 @@ export const LogoPreloader: React.FC<LogoPreloaderProps> = ({ onFinished }) => {
               <motion.div
                 initial={{ x: '-140%' }}
                 animate={{ x: '220%' }}
-                transition={{ duration: 1.0, delay: 0.55, ease: 'easeInOut' }}
+                transition={{ duration: 0.48, delay: 0.16, ease: 'easeInOut' }}
                 className="pointer-events-none absolute inset-y-0 w-24 -skew-x-12 bg-gradient-to-r from-transparent via-[#fff7df]/75 to-transparent"
               />
             </motion.div>
           </motion.div>
 
-          {/* 5 Gold-Framed Frosted Glass Panels Sliding Open One-by-One (matching video 00:00-00:02) */}
+          {/* 5 Gold-Framed Frosted Glass Panels Sliding Open */}
           <div className="pointer-events-none absolute inset-0 z-20 grid grid-cols-5 gap-1.5 px-2 py-4 sm:gap-3 sm:px-8 sm:py-8">
             {DOORS.map((door) => (
               <motion.div
@@ -121,7 +121,7 @@ export const LogoPreloader: React.FC<LogoPreloaderProps> = ({ onFinished }) => {
                     : { x: '0%', y: '0%', opacity: 0.94 }
                 }
                 transition={{
-                  duration: 0.82,
+                  duration: 0.4,
                   delay: phase === 'opening' || phase === 'portal' ? door.delay : 0,
                   ease: [0.76, 0, 0.24, 1],
                 }}

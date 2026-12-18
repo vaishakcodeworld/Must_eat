@@ -53,7 +53,7 @@ export function App() {
     <BrowserRouter>
       <ScrollToTop />
       {!preloaderDone && <LogoPreloader onFinished={() => setPreloaderDone(true)} />}
-      <div className="relative flex min-h-screen flex-col marble-emerald-bg text-[#f5f2ea]">
+      <div className="relative flex min-h-screen flex-col overflow-x-clip marble-emerald-bg text-[#f5f2ea]">
         <AmbientGoldWaves />
         <LeftRailNav />
         <Navbar />

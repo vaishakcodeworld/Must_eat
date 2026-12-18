@@ -31,19 +31,19 @@ export const ScrollProgressHud: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-40 w-[92%] max-w-3xl -translate-x-1/2 rounded-full border border-[#e7bd74]/35 bg-[#06130c]/85 px-4 py-2.5 backdrop-blur-xl shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
-      <div className="flex items-center justify-between gap-3">
+    <div className="fixed bottom-3 sm:bottom-4 left-1/2 z-40 w-[94%] max-w-3xl -translate-x-1/2 rounded-full border border-[#e7bd74]/35 bg-[#06130c]/90 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-xl shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
+      <div className="flex items-center justify-between gap-2 sm:gap-3">
         {/* Chapter Quick Dots */}
-        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
           {CHAPTERS.map((ch, idx) => (
             <button
               key={ch.id}
               type="button"
               onClick={() => scrollToChapter(ch.id)}
-              className={`shrink-0 rounded-full px-2.5 py-1 font-mono-tech text-[10px] transition ${
+              className={`shrink-0 rounded-full px-2.5 py-1.5 sm:py-1 font-mono-tech text-[10px] transition cursor-pointer ${
                 activeIdx === idx
                   ? 'bg-gradient-to-r from-[#1e6b3b] to-[#2ea45b] text-white ring-1 ring-[#e7bd74]/60'
-                  : 'text-emerald-200/65 hover:text-[#e7bd74]'
+                  : 'text-emerald-200/70 hover:text-[#e7bd74]'
               }`}
             >
               <span className="font-bold">{ch.num}</span>

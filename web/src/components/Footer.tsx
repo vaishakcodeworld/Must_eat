@@ -5,7 +5,7 @@ import { MUSTEAT_DATA } from '../data/musteatData';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative z-10 border-t border-[#e7bd74]/20 bg-[#040c08]/95 pt-14 pb-8 text-sm text-emerald-100/75">
+    <footer className="relative z-10 border-t border-[#e7bd74]/20 bg-[#040c08]/95 pt-14 pb-24 text-sm text-emerald-100/75">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Summary */}

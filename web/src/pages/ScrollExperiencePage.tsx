@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDown,
@@ -61,6 +61,18 @@ function RadialRing({ value, label, color }: { value: string; label: string; col
 }
 
 export const ScrollExperiencePage: React.FC = () => {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => setIsDesktop(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   // Interactive Cleanroom state shared with the 3D ScrollWorldCanvas
   const [selectedStageIdx, setSelectedStageIdx] = useState(3);
   const [humidity, setHumidity] = useState(95);
@@ -81,22 +93,22 @@ export const ScrollExperiencePage: React.FC = () => {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const heroLeftX = useTransform(heroScroll, [0, 1], [0, -90]);
-  const heroRightX = useTransform(heroScroll, [0, 1], [0, 90]);
-  const heroFade = useTransform(heroScroll, [0, 0.75], [1, 0.12]);
+  const heroLeftX = useTransform(heroScroll, [0, 1], [0, isDesktop ? -90 : 0]);
+  const heroRightX = useTransform(heroScroll, [0, 1], [0, isDesktop ? 90 : 0]);
+  const heroFade = useTransform(heroScroll, [0, 0.75], [1, isDesktop ? 0.12 : 1]);
 
   const { scrollYProgress: storyScroll } = useScroll({
     target: storyRef,
     offset: ['start end', 'end start'],
   });
-  const storyFloatLeft = useTransform(storyScroll, [0, 0.5, 1], [-50, 0, 35]);
-  const storyFloatRight = useTransform(storyScroll, [0, 0.5, 1], [50, 0, -35]);
+  const storyFloatLeft = useTransform(storyScroll, [0, 0.5, 1], isDesktop ? [-50, 0, 35] : [0, 0, 0]);
+  const storyFloatRight = useTransform(storyScroll, [0, 0.5, 1], isDesktop ? [50, 0, -35] : [0, 0, 0]);
 
   const { scrollYProgress: agriScroll } = useScroll({
     target: agritechRef,
     offset: ['start end', 'end start'],
   });
-  const agriScale = useTransform(agriScroll, [0, 0.35, 0.8], [0.92, 1, 0.96]);
+  const agriScale = useTransform(agriScroll, [0, 0.35, 0.8], isDesktop ? [0.92, 1, 0.96] : [1, 1, 1]);
 
   const activeStage = MUSTEAT_DATA.cultivationStages[selectedStageIdx];
 
@@ -139,21 +151,21 @@ export const ScrollExperiencePage: React.FC = () => {
       <section
         id="hero"
         ref={heroRef}
-        className="relative z-10 min-h-[125vh] flex flex-col justify-between pt-8 pb-20"
+        className="relative z-10 overflow-x-clip lg:min-h-[125vh] flex flex-col justify-between pt-6 sm:pt-8 pb-14 sm:pb-20"
       >
-        <div className="sticky top-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16">
-          <div className="grid items-center gap-6 lg:grid-cols-12 min-h-[78vh]">
-            {/* Left Column (scrubs outward on scroll) */}
+        <div className="lg:sticky lg:top-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16">
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:min-h-[78vh]">
+            {/* Left Column (scrubs outward on desktop scroll) */}
             <motion.div
               style={{ x: heroLeftX, opacity: heroFade }}
-              className="space-y-5 lg:col-span-4"
+              className="space-y-4 sm:space-y-5 lg:col-span-4"
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#1e6b3b]/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#e7bd74] backdrop-blur-md">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Chapter 01 · The Pride of Mysuru</span>
               </div>
 
-              <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl">
+              <h1 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Precision <span className="text-gradient-emerald">Button Mushroom</span> Farming
               </h1>
 
@@ -161,11 +173,11 @@ export const ScrollExperiencePage: React.FC = () => {
                 {MUSTEAT_DATA.brand.description}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <button
                   type="button"
                   onClick={() => jumpTo('agritech')}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1e6b3b] to-[#30a65d] px-5 py-3 text-xs font-semibold text-white ring-1 ring-[#e7bd74]/55 shadow-xl transition hover:brightness-110 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1e6b3b] to-[#30a65d] px-5 py-3 text-xs font-semibold text-white ring-1 ring-[#e7bd74]/55 shadow-xl transition hover:brightness-110 cursor-pointer"
                 >
                   <span>Scroll to 3D Cleanroom</span>
                   <ArrowDown className="h-3.5 w-3.5" />
@@ -173,7 +185,7 @@ export const ScrollExperiencePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => jumpTo('contact')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/45 bg-[#06110b]/80 px-5 py-3 text-xs font-semibold text-[#f8e4b6] hover:border-[#e7bd74] transition cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#e7bd74]/45 bg-[#06110b]/80 px-5 py-3 text-xs font-semibold text-[#f8e4b6] hover:border-[#e7bd74] transition cursor-pointer"
                 >
                   <span>Order / Wholesale</span>
                 </button>
@@ -181,7 +193,7 @@ export const ScrollExperiencePage: React.FC = () => {
             </motion.div>
 
             {/* Center Clear Window over Live 3D Background Mushroom Portal */}
-            <div className="relative hidden lg:block lg:col-span-5 h-[430px] pointer-events-none" />
+            <div className="relative lg:col-span-5 h-[240px] sm:h-[320px] lg:h-[430px] pointer-events-none" />
 
             {/* Right Telemetry HUD Card (scrubs outward on scroll) */}
             <motion.div style={{ x: heroRightX, opacity: heroFade }} className="lg:col-span-3">
@@ -255,10 +267,10 @@ export const ScrollExperiencePage: React.FC = () => {
       <section
         id="story"
         ref={storyRef}
-        className="relative z-10 min-h-[150vh] py-20 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-[145vh] py-14 sm:py-20 border-t border-[#e7bd74]/15"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-12">
-          <div className="grid items-center gap-6 lg:grid-cols-12 min-h-[62vh]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-10 sm:space-y-12">
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:min-h-[62vh]">
             <motion.div style={{ x: storyFloatLeft }} className="space-y-4 lg:col-span-4">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -280,7 +292,7 @@ export const ScrollExperiencePage: React.FC = () => {
             </motion.div>
 
             {/* Open Center Viewing Window Over Background 3D CEO Medallion & Orbiting Milestones */}
-            <div className="hidden lg:block lg:col-span-4 h-[400px] pointer-events-none" />
+            <div className="lg:col-span-4 h-[230px] sm:h-[300px] lg:h-[400px] pointer-events-none" />
 
             {/* Right Heritage Cards (scrubbing outward to reveal background 3D CEO Portrait) */}
             <motion.div
@@ -437,11 +449,11 @@ export const ScrollExperiencePage: React.FC = () => {
       <section
         id="agritech"
         ref={agritechRef}
-        className="relative z-10 min-h-[160vh] pt-28 pb-24 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-[155vh] pt-16 sm:pt-24 pb-16 sm:pb-24 border-t border-[#e7bd74]/15"
       >
         <motion.div
           style={{ scale: agriScale }}
-          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-10"
+          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-8 sm:space-y-10"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-3 max-w-2xl">
@@ -449,7 +461,7 @@ export const ScrollExperiencePage: React.FC = () => {
                 <Gauge className="h-3.5 w-3.5" />
                 Chapter 03 · 3D Cleanroom Fly-Through & Yield Science
               </span>
-              <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">
+              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
                 Pharmaceutical-Grade Cleanroom
               </h2>
               <p className="text-sm text-emerald-100/85 glass-hud-pill rounded-2xl p-4">
@@ -460,11 +472,11 @@ export const ScrollExperiencePage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <div className="glass-hud-pill rounded-2xl px-4 py-2.5 text-center">
+              <div className="glass-hud-pill rounded-2xl px-4 py-2.5 text-center flex-1 sm:flex-none min-w-[115px]">
                 <p className="font-display text-2xl font-bold text-gradient-gold">{humidity}%</p>
                 <p className="font-mono-tech text-[10px] uppercase text-emerald-200">Humidity</p>
               </div>
-              <div className="glass-hud-pill rounded-2xl px-4 py-2.5 text-center">
+              <div className="glass-hud-pill rounded-2xl px-4 py-2.5 text-center flex-1 sm:flex-none min-w-[130px]">
                 <p className="font-display text-2xl font-bold text-white">24%</p>
                 <p className="font-mono-tech text-[10px] uppercase text-[#e7bd74]">Yield Efficiency</p>
               </div>
@@ -472,8 +484,8 @@ export const ScrollExperiencePage: React.FC = () => {
           </div>
 
           {/* Open Center Viewing Window for the 3D Cleanroom Aisle + Interactive Controls */}
-          <div className="grid gap-8 lg:grid-cols-12 items-center min-h-[58vh]">
-            <div className="lg:col-span-7 flex flex-col justify-end h-full pointer-events-none">
+          <div className="grid gap-6 lg:gap-8 lg:grid-cols-12 items-center lg:min-h-[58vh]">
+            <div className="lg:col-span-7 flex flex-col justify-end min-h-[210px] sm:min-h-[270px] lg:h-full pointer-events-none">
               <div className="glass-hud-pill rounded-2xl p-4 max-w-md">
                 <p className="font-mono-tech text-[11px] font-bold text-[#e7bd74]">
                   ACTIVE STAGE {activeStage.step}: {activeStage.name}
@@ -597,16 +609,16 @@ export const ScrollExperiencePage: React.FC = () => {
       ===================================================================== */}
       <section
         id="sustainability"
-        className="relative z-10 min-h-[145vh] py-20 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-[140vh] py-14 sm:py-20 border-t border-[#e7bd74]/15"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-12">
-          <div className="grid items-center gap-8 lg:grid-cols-12 min-h-[54vh]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-10 sm:space-y-12">
+          <div className="grid items-center gap-6 lg:gap-8 lg:grid-cols-12 lg:min-h-[54vh]">
             <div className="space-y-4 lg:col-span-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <Recycle className="h-3.5 w-3.5" />
                 Chapter 04 · Circular Sustainability & SoilRaja™
               </span>
-              <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">
+              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
                 Zero-Waste Loop & <span className="text-gradient-gold">SoilRaja™</span>
               </h2>
               <p className="glass-panel rounded-2xl p-5 text-sm leading-relaxed text-emerald-100/85">
@@ -615,7 +627,7 @@ export const ScrollExperiencePage: React.FC = () => {
             </div>
 
             {/* Open Window Over the Live 3D SoilRaja Compost & Sprout Visual */}
-            <div className="hidden lg:block lg:col-span-7 h-[380px] pointer-events-none" />
+            <div className="lg:col-span-7 h-[220px] sm:h-[300px] lg:h-[380px] pointer-events-none" />
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -660,16 +672,16 @@ export const ScrollExperiencePage: React.FC = () => {
       ===================================================================== */}
       <section
         id="media"
-        className="relative z-10 min-h-[135vh] py-20 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-[130vh] py-14 sm:py-20 border-t border-[#e7bd74]/15"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-8 sm:space-y-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="space-y-3 max-w-2xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <Tv className="h-3.5 w-3.5" />
                 Chapter 05 · Doordarshan India, Raitarathna & Video
               </span>
-              <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">
+              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
                 In the National Spotlight
               </h2>
             </div>
@@ -754,16 +766,16 @@ export const ScrollExperiencePage: React.FC = () => {
       ===================================================================== */}
       <section
         id="contact"
-        className="relative z-10 min-h-screen py-20 pb-32 border-t border-[#e7bd74]/15"
+        className="relative z-10 overflow-x-clip lg:min-h-screen py-14 sm:py-20 pb-28 sm:pb-32 border-t border-[#e7bd74]/15"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-10">
-          <div className="grid items-center gap-8 lg:grid-cols-12 min-h-[42vh]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:pl-16 space-y-8 sm:space-y-10">
+          <div className="grid items-center gap-6 lg:gap-8 lg:grid-cols-12 lg:min-h-[42vh]">
             <div className="space-y-4 lg:col-span-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 bg-[#07160e]/85 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#e7bd74]">
                 <MapPin className="h-3.5 w-3.5" />
                 Chapter 06 · Visit, Wholesale & Direct Order
               </span>
-              <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">
+              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
                 Visit Our Nagawala Unit in Mysuru
               </h2>
               <p className="glass-panel rounded-2xl p-4 text-sm leading-relaxed text-emerald-100/85">
@@ -773,12 +785,12 @@ export const ScrollExperiencePage: React.FC = () => {
             </div>
 
             {/* Open Window Over the 3D Mysuru Royal Mushroom Harvest Finale */}
-            <div className="hidden lg:block lg:col-span-7 h-[340px] pointer-events-none" />
+            <div className="lg:col-span-7 h-[220px] sm:h-[290px] lg:h-[340px] pointer-events-none" />
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Tilt3DCard className="p-7 space-y-4 h-full">
+              <Tilt3DCard className="p-5 sm:p-7 space-y-4 h-full">
                 <h3 className="font-display text-2xl font-bold text-white">
                   Official Contact Directory
                 </h3>
@@ -801,7 +813,7 @@ export const ScrollExperiencePage: React.FC = () => {
                     <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
                     <a
                       href={`mailto:${MUSTEAT_DATA.contact.email}`}
-                      className="font-semibold text-white"
+                      className="font-semibold text-white break-all"
                     >
                       {MUSTEAT_DATA.contact.email}
                     </a>
@@ -815,7 +827,7 @@ export const ScrollExperiencePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <Tilt3DCard className="p-7 space-y-5" intensity={4}>
+              <Tilt3DCard className="p-5 sm:p-7 space-y-5" intensity={4}>
                 <h3 className="font-display text-2xl font-bold text-white">
                   Wholesale, Retail & Farm Tour Inquiry
                 </h3>
@@ -862,19 +874,19 @@ export const ScrollExperiencePage: React.FC = () => {
                   className="w-full rounded-xl border border-[#e7bd74]/25 bg-[#06110b]/85 px-4 py-2.5 text-sm text-white placeholder:text-emerald-200/40 focus:border-[#e7bd74] focus:outline-none"
                 />
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1e6b3b] to-[#30a65d] px-6 py-3 text-sm font-semibold text-white ring-1 ring-[#e7bd74]/50 shadow-lg hover:brightness-110 transition"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1e6b3b] to-[#30a65d] px-6 py-3 text-sm font-semibold text-white ring-1 ring-[#e7bd74]/50 shadow-lg hover:brightness-110 transition"
                   >
                     <MessageSquare className="h-4 w-4" />
                     <span>Send via WhatsApp</span>
                   </a>
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#e7bd74]/40 px-6 py-3 text-sm font-semibold text-[#f8e4b6] hover:bg-[#e7bd74]/10 transition"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#e7bd74]/40 px-6 py-3 text-sm font-semibold text-[#f8e4b6] hover:bg-[#e7bd74]/10 transition"
                   >
                     <Send className="h-4 w-4" />
                     <span>Send via Email</span>

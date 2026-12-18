@@ -273,12 +273,17 @@ export const ScrollWorldCanvas: React.FC<ScrollWorldCanvasProps> = ({
 
     const width = window.innerWidth;
     const height = window.innerHeight;
+    const getResponsiveFov = (aspect: number) => (aspect < 0.72 ? 62 : aspect < 1.0 ? 54 : 45);
+    const getResponsiveZOffset = (aspect: number) => (aspect < 0.72 ? 2.4 : aspect < 1.0 ? 1.2 : 0);
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x06110b, 0.042);
 
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 60);
-    camera.position.set(0, 0.9, 6.2);
+    const initialAspect = width / Math.max(1, height);
+    let mobileZOffset = getResponsiveZOffset(initialAspect);
+
+    const camera = new THREE.PerspectiveCamera(getResponsiveFov(initialAspect), initialAspect, 0.1, 70);
+    camera.position.set(0, 0.9, 6.2 + mobileZOffset);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -565,10 +570,15 @@ export const ScrollWorldCanvas: React.FC<ScrollWorldCanvasProps> = ({
 
     const onResize = () => {
       const w = window.innerWidth;
-      const h = window.innerHeight;
-      camera.aspect = w / h;
+      const h = Math.max(1, window.innerHeight);
+      const aspect = w / h;
+      camera.aspect = aspect;
+      camera.fov = getResponsiveFov(aspect);
+      mobileZOffset = getResponsiveZOffset(aspect);
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(w, h);
+      updateScrollTarget();
     };
 
     window.addEventListener('scroll', updateScrollTarget, { passive: true });
@@ -589,7 +599,7 @@ export const ScrollWorldCanvas: React.FC<ScrollWorldCanvasProps> = ({
       smoothProgress += scrollDelta * damp;
 
       // Map scrollProgress (0 -> 1) seamlessly along the 3D Z corridor (+6.2 -> -77.6)
-      const camZ = 6.2 - smoothProgress * 83.8;
+      const camZ = 6.2 + mobileZOffset - smoothProgress * 83.8;
       const camX = Math.sin(smoothProgress * Math.PI * 4) * 0.28 + pointerX * 0.35;
       const camY = 0.75 - Math.sin(smoothProgress * Math.PI * 3) * 0.2 - pointerY * 0.2;
 
