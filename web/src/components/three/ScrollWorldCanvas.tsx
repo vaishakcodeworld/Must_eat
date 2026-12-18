@@ -6,60 +6,6 @@ interface ScrollWorldCanvasProps {
   stage?: 'compost' | 'mycelium' | 'pinning' | 'harvest';
 }
 
-function createButtonMushroomMesh(scale = 1, capColor = 0xfcfaf4): THREE.Group {
-  const group = new THREE.Group();
-
-  const capPoints: THREE.Vector2[] = [
-    new THREE.Vector2(0.001, 0.56),
-    new THREE.Vector2(0.22, 0.54),
-    new THREE.Vector2(0.45, 0.45),
-    new THREE.Vector2(0.62, 0.28),
-    new THREE.Vector2(0.66, 0.12),
-    new THREE.Vector2(0.6, 0.04),
-    new THREE.Vector2(0.28, 0.05),
-    new THREE.Vector2(0.22, 0.11),
-  ];
-  const capGeo = new THREE.LatheGeometry(capPoints, 28);
-  const capMat = new THREE.MeshStandardMaterial({
-    color: capColor,
-    roughness: 0.24,
-    metalness: 0.05,
-  });
-  const cap = new THREE.Mesh(capGeo, capMat);
-  cap.position.y = 0.48;
-  group.add(cap);
-
-  const gillGeo = new THREE.RingGeometry(0.21, 0.58, 28);
-  const gillMat = new THREE.MeshStandardMaterial({
-    color: 0xd9cfc0,
-    roughness: 0.72,
-    side: THREE.DoubleSide,
-  });
-  const gills = new THREE.Mesh(gillGeo, gillMat);
-  gills.rotation.x = Math.PI / 2;
-  gills.position.y = 0.525;
-  group.add(gills);
-
-  const stalkPoints: THREE.Vector2[] = [
-    new THREE.Vector2(0.24, 0),
-    new THREE.Vector2(0.26, 0.14),
-    new THREE.Vector2(0.22, 0.38),
-    new THREE.Vector2(0.2, 0.58),
-    new THREE.Vector2(0.001, 0.6),
-  ];
-  const stalkGeo = new THREE.LatheGeometry(stalkPoints, 20);
-  const stalkMat = new THREE.MeshStandardMaterial({
-    color: 0xf4efe3,
-    roughness: 0.42,
-    metalness: 0.03,
-  });
-  const stalk = new THREE.Mesh(stalkGeo, stalkMat);
-  group.add(stalk);
-
-  group.scale.setScalar(scale);
-  return group;
-}
-
 interface PhotoSculptureOptions {
   src: string;
   depthSrc?: string;
